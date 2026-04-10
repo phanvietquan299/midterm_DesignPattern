@@ -1,0 +1,22 @@
+@startuml State
+interface IBikeState {
+    +Handle(controller) : void
+}
+
+class BikeStateContext {
+    +CurrentState : IBikeState
+    -_bikeController : BikeController
+    +Transition() : void
+    +Transition(state) : void
+}
+
+class ClientState {
+    -_bikeController : BikeController
+    +Start() : void
+    +OnGUI() : void
+}
+
+BikeStateContext --> BikeController : context
+BikeStateContext --> IBikeState : current state
+ClientState --> BikeController : uses
+@enduml

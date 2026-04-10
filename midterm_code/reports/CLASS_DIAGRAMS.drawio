@@ -1,0 +1,184 @@
+<mxfile host="app.diagrams.net" modified="2026-04-08T00:00:00.000Z" agent="GitHub Copilot" version="24.7.17" type="device">
+  <diagram id="singleton-page" name="Singleton">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Singleton&amp;lt;T&amp;gt;&lt;/b&gt;&lt;br/&gt;- _instance: T&lt;br/&gt;+ Instance: T&lt;br/&gt;+ Awake(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="140" y="120" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;GameManager&lt;/b&gt;&lt;br/&gt;- _sessionStartTime: DateTime&lt;br/&gt;- _sessionEndTime: DateTime&lt;br/&gt;+ Start(): void&lt;br/&gt;+ OnApplicationQuit(): void&lt;br/&gt;+ OnGUI(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=2;" edge="1" parent="1" source="3" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="observer-page" name="Observer">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Subject&lt;/b&gt;&lt;br/&gt;&lt;i&gt;abstract&lt;/i&gt;&lt;br/&gt;- _observers: ArrayList&lt;br/&gt;+ Attach(observer): void&lt;br/&gt;+ Detach(observer): void&lt;br/&gt;+ NotifyObservers(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="100" y="140" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Observer&lt;/b&gt;&lt;br/&gt;&lt;i&gt;abstract&lt;/i&gt;&lt;br/&gt;+ Notify(subject): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;BikeController&lt;/b&gt;&lt;br/&gt;+ IsTurboOn: bool&lt;br/&gt;+ CurrentHealth: float&lt;br/&gt;+ ToggleTurbo(): void&lt;br/&gt;+ TakeDamage(amount): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="210" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;HUDController&lt;/b&gt;&lt;br/&gt;- _isTurboOn: bool&lt;br/&gt;- _currentHealth: float&lt;br/&gt;+ Notify(subject): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="980" y="120" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;CameraController&lt;/b&gt;&lt;br/&gt;- _isTurboOn: bool&lt;br/&gt;- _initialPosition: Vector3&lt;br/&gt;+ Notify(subject): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="980" y="280" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="5" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="6" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="command-page" name="Command">
+    <mxGraphModel dx="1700" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Command&lt;/b&gt;&lt;br/&gt;&lt;i&gt;abstract&lt;/i&gt;&lt;br/&gt;+ Execute(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="140" y="100" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Invoker&lt;/b&gt;&lt;br/&gt;- _isRecording: bool&lt;br/&gt;- _isReplaying: bool&lt;br/&gt;- _recordedCommands: SortedList&lt;float, Command&gt;&lt;br/&gt;+ ExecuteCommand(command): void&lt;br/&gt;+ Record(): void&lt;br/&gt;+ Replay(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="470" y="80" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;InputHandler&lt;/b&gt;&lt;br/&gt;- _invoker: Invoker&lt;br/&gt;- _bikeController: BikeController&lt;br/&gt;- _buttonA: Command&lt;br/&gt;- _buttonD: Command&lt;br/&gt;- _buttonW: Command&lt;br/&gt;- _buttonB: Command&lt;br/&gt;+ Start(): void&lt;br/&gt;+ Update(): void&lt;br/&gt;+ OnGUI(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="470" y="310" width="340" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;TurnLeft&lt;/b&gt;&lt;br/&gt;- _controller: BikeController&lt;br/&gt;+ Execute(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="70" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;TurnRight&lt;/b&gt;&lt;br/&gt;- _controller: BikeController&lt;br/&gt;+ Execute(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="210" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;ToggleTurbo&lt;/b&gt;&lt;br/&gt;- _controller: BikeController&lt;br/&gt;+ Execute(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="350" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Brake&lt;/b&gt;&lt;br/&gt;- _controller: BikeController&lt;br/&gt;+ Execute(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="490" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="5" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="6" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="7" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="8" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="3" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="strategy-page" name="Strategy">
+    <mxGraphModel dx="1700" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;IManeuverBehaviour&lt;/b&gt;&lt;br/&gt;&lt;i&gt;interface&lt;/i&gt;&lt;br/&gt;+ Maneuver(drone): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="120" y="120" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Drone&lt;/b&gt;&lt;br/&gt;+ speed: float&lt;br/&gt;+ maxHeight: float&lt;br/&gt;+ weavingDistance: float&lt;br/&gt;+ fallbackDistance: float&lt;br/&gt;+ ApplyStrategy(strategy): void&lt;br/&gt;+ Start(): void&lt;br/&gt;+ Update(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="460" y="90" width="360" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;WeavingManeuver&lt;/b&gt;&lt;br/&gt;+ Maneuver(drone): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="980" y="60" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;BoppingManeuver&lt;/b&gt;&lt;br/&gt;+ Maneuver(drone): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="980" y="190" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;FallbackManeuver&lt;/b&gt;&lt;br/&gt;+ Maneuver(drone): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="980" y="320" width="240" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="5" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=2;" edge="1" parent="1" source="6" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="3" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="state-page" name="State">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;IBikeState&lt;/b&gt;&lt;br/&gt;&lt;i&gt;interface&lt;/i&gt;&lt;br/&gt;+ Handle(controller): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="130" y="120" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;BikeStateContext&lt;/b&gt;&lt;br/&gt;+ CurrentState: IBikeState&lt;br/&gt;- _bikeController: BikeController&lt;br/&gt;+ Transition(): void&lt;br/&gt;+ Transition(state): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="470" y="100" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;ClientState&lt;/b&gt;&lt;br/&gt;- _bikeController: BikeController&lt;br/&gt;+ Start(): void&lt;br/&gt;+ OnGUI(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="960" y="130" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;BikeController&lt;/b&gt;&lt;br/&gt;+ StartBike(): void&lt;br/&gt;+ Turn(direction): void&lt;br/&gt;+ StopBike(): void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="960" y="300" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="3" target="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="" style="endArrow=open;html=1;strokeWidth=2;" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

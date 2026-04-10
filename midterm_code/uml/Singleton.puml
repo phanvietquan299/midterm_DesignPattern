@@ -1,0 +1,16 @@
+@startuml Singleton
+class Singleton<T> {
+    +Instance : T
+    +Awake() : void
+}
+
+class GameManager {
+    -_sessionStartTime : DateTime
+    -_sessionEndTime : DateTime
+    +Start() : void
+    +OnApplicationQuit() : void
+    +OnGUI() : void
+}
+
+Singleton <|-- GameManager
+@enduml

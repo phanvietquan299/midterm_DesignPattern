@@ -1,0 +1,39 @@
+@startuml Strategy
+interface IManeuverBehaviour {
+    +Maneuver(drone) : void
+}
+
+class Drone {
+    +speed : float
+    +maxHeight : float
+    +weavingDistance : float
+    +fallbackDistance : float
+    +circleRadius : float
+    +ApplyStrategy(strategy) : void
+    +Start() : void
+    +Update() : void
+}
+
+class WeavingManeuver {
+    +Maneuver(drone) : void
+}
+
+class BoppingManeuver {
+    +Maneuver(drone) : void
+}
+
+class FallbackManeuver {
+    +Maneuver(drone) : void
+}
+
+class CircleManeuver {
+    +Maneuver(drone) : void
+}
+
+IManeuverBehaviour <|.. WeavingManeuver
+IManeuverBehaviour <|.. BoppingManeuver
+IManeuverBehaviour <|.. FallbackManeuver
+IManeuverBehaviour <|.. CircleManeuver
+
+Drone --> IManeuverBehaviour : uses
+@enduml

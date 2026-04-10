@@ -1,0 +1,38 @@
+@startuml Observer
+abstract class Subject {
+    -_observers : ArrayList
+    #Attach(observer) : void
+    #Detach(observer) : void
+    #NotifyObservers() : void
+}
+
+abstract class Observer {
+    +Notify(subject) : void
+}
+
+class BikeController {
+    +IsTurboOn : bool
+    +CurrentHealth : float
+    +ToggleTurbo() : void
+    +TakeDamage(amount) : void
+}
+
+class HUDController {
+    -_isTurboOn : bool
+    -_currentHealth : float
+    +Notify(subject) : void
+}
+
+class CameraController {
+    -_isTurboOn : bool
+    -_initialPosition : Vector3
+    +Notify(subject) : void
+}
+
+Subject <|-- BikeController
+Observer <|-- HUDController
+Observer <|-- CameraController
+
+BikeController --> HUDController : notifies
+BikeController --> CameraController : notifies
+@enduml

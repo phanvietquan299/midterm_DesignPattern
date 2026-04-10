@@ -1,0 +1,68 @@
+@startuml Command
+abstract class Command {
+    +Execute() : void
+}
+
+class Invoker {
+    -_isRecording : bool
+    -_isReplaying : bool
+    -_replayTime : float
+    -_recordingTime : float
+    -_recordedCommands : SortedList<float, Command>
+    +ExecuteCommand(command) : void
+    +Record() : void
+    +Replay() : void
+}
+
+class InputHandler {
+    -_invoker : Invoker
+    -_isReplaying : bool
+    -_isRecording : bool
+    -_bikeController : BikeController
+    -_buttonA : Command
+    -_buttonD : Command
+    -_buttonW : Command
+    -_buttonB : Command
+    +Start() : void
+    +Update() : void
+    +OnGUI() : void
+}
+
+class TurnLeft {
+    -_controller : BikeController
+    +TurnLeft(controller)
+    +Execute() : void
+}
+
+class TurnRight {
+    -_controller : BikeController
+    +TurnRight(controller)
+    +Execute() : void
+}
+
+class ToggleTurbo {
+    -_controller : BikeController
+    +ToggleTurbo(controller)
+    +Execute() : void
+}
+
+class Brake {
+    -_controller : BikeController
+    +Brake(controller)
+    +Execute() : void
+}
+
+Command <|-- TurnLeft
+Command <|-- TurnRight
+Command <|-- ToggleTurbo
+Command <|-- Brake
+
+InputHandler --> Invoker : uses
+InputHandler --> Command : creates
+Invoker --> Command : executes
+
+TurnLeft --> BikeController : receiver
+TurnRight --> BikeController : receiver
+ToggleTurbo --> BikeController : receiver
+Brake --> BikeController : receiver
+@enduml
